@@ -64,6 +64,23 @@
             margin-bottom: 1rem;
         }
 
+        .collapse-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-align: left;
+        }
+
+        .collapse-title .fa-chevron-down { transition: transform 0.2s ease; }
+        .collapse-title:not(.collapsed) .fa-chevron-down { transform: rotate(180deg); }
+
         .step-badge {
             display: inline-flex;
             align-items: center;
@@ -147,29 +164,150 @@
         }
 
         /* --- Warna --- */
-        .swatch {
-            width: 42px;
-            height: 42px;
-            border-radius: 0.6rem;
+        /* --- Panel edit --- */
+        .tool-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 4px;
+            margin-bottom: 1.25rem;
+            background: #f1f3f7;
+            border-radius: 0.9rem;
+        }
+
+        .tool-tabs .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            border: 0;
+            border-radius: 0.7rem;
+            background: transparent;
+            color: #5e6278;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.6rem 0.25rem;
+        }
+
+        .tool-tabs .nav-link.active {
+            background: #fff;
+            color: #009ef7;
+            box-shadow: 0 2px 8px rgba(24, 28, 50, 0.1);
+        }
+
+        .ctl { margin-bottom: 0.9rem; }
+
+        .ctl-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ctl-head i { width: 1.5rem; color: #a1a5b7; }
+
+        @media (max-width: 575.98px) {
+            #tab_adj .ctl-head i { display: none; }
+            #tab_adj .ctl-val { min-width: 36px; }
+        }
+
+        .ctl-val {
+            border: 0;
+            border-radius: 2rem;
+            background: #f1f3f7;
+            color: #5e6278;
+            font-size: 0.75rem;
+            min-width: 52px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        /* Slider lebih tebal agar mudah disentuh */
+        #edit_tools .form-range { height: 2rem; }
+        #edit_tools .form-range::-webkit-slider-runnable-track { height: 6px; background: #e4e6ef; }
+        #edit_tools .form-range::-webkit-slider-thumb {
+            width: 22px;
+            height: 22px;
+            margin-top: -8px;
+            background: #fff;
+            border: 3px solid #009ef7;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .tool-grid { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .tool-grid.cols-1 { grid-template-columns: 1fr; }
+        .tool-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .tool-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+        .tool-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.65rem 0.4rem;
+            border: 1px solid #e4e6ef;
+            border-radius: 0.75rem;
+            background: #fff;
+            color: #3f4254;
+            font-size: 0.78rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .tool-btn i { font-size: 1.05rem; color: #009ef7; }
+        .tool-btn:hover:not(:disabled) { border-color: #009ef7; background: #f4faff; }
+        .tool-btn:active:not(:disabled) { transform: scale(0.97); }
+        .tool-btn:disabled { opacity: 0.45; }
+
+        .ctl-hint { color: #a1a5b7; font-size: 0.78rem; text-align: center; }
+
+        .bg-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            background: #f5f8fa;
+            cursor: pointer;
+        }
+
+        .bg-switch .form-check-input { width: 3rem; height: 1.6rem; }
+
+        /* --- Warna --- */
+        .color-row {
+            display: flex;
+            justify-content: space-between;
+            max-width: 360px;
+            margin: 0 auto 1rem;
+        }
+
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            color: #5e6278;
+        }
+
+        .swatch,
+        .color-item .form-control-color {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             border: 2px solid #e4e6ef;
             cursor: pointer;
-            transition: transform 0.15s ease;
         }
 
-        .swatch:hover {
-            transform: scale(1.06);
-        }
+        .color-item .form-control-color { padding: 3px; }
+        .color-item .form-control-color::-webkit-color-swatch { border-radius: 50%; }
+        .color-item .form-control-color::-moz-color-swatch { border-radius: 50%; }
 
         .swatch.active {
-            border-color: #181c32;
-            box-shadow: 0 0 0 3px rgba(0, 158, 247, 0.35);
-        }
-
-        .form-control-color {
-            width: 42px;
-            height: 42px;
-            padding: 3px;
-            border-radius: 0.6rem;
+            border-color: #fff;
+            box-shadow: 0 0 0 3px #009ef7;
         }
 
         /* --- Ukuran --- */
@@ -240,6 +378,21 @@
             color: #fff;
             border-color: #009ef7;
         }
+
+        #size_tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+        /* --- Kuas rapikan --- */
+        #brush_stage {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            min-height: 260px;
+            background: repeating-conic-gradient(#d9dbe4 0 25%, #fff 0 50%) 0 0 / 20px 20px;
+            touch-action: none;
+        }
+
+        #brush_canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+        #brush_canvas.pan { cursor: grab; }
 
         /* --- Pratinjau A4 --- */
         #page_previews {
@@ -338,24 +491,6 @@
                         <input type="file" id="file_input" accept="image/*" multiple style="display:none">
                     </div>
 
-                    <div class="form-check form-switch mt-3">
-                        <input class="form-check-input" type="checkbox" id="auto_remove" checked>
-                        <label class="form-check-label" for="auto_remove">
-                            Hapus background otomatis untuk foto baru
-                        </label>
-                    </div>
-
-                    <div id="ai_status" class="mt-3" style="display:none">
-                        <div class="d-flex justify-content-between fs-7 mb-1">
-                            <span id="ai_status_text">Memproses...</span>
-                            <span id="ai_status_pct"></span>
-                        </div>
-                        <div class="progress" style="height: 6px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" id="ai_progress"
-                                style="width: 100%"></div>
-                        </div>
-                    </div>
-
                     <div id="photo_list" class="mt-3"></div>
                 </div>
 
@@ -367,27 +502,6 @@
                     <div id="no_photo_note" class="text-muted fs-7">Tambahkan foto terlebih dahulu.</div>
 
                     <div id="photo_settings" style="display:none">
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" id="remove_bg">
-                            <label class="form-check-label fw-semibold" for="remove_bg">Hapus background</label>
-                            <span class="text-muted fs-7 ms-1" id="remove_bg_status"></span>
-                        </div>
-
-                        <div id="color_section" class="mb-4">
-                            <div class="section-label">Warna Latar</div>
-                            <div class="d-flex align-items-center gap-2 flex-wrap">
-                                <button type="button" class="swatch" data-color="#1565c0" title="Biru"
-                                    style="background:#1565c0"></button>
-                                <button type="button" class="swatch" data-color="#d32f2f" title="Merah"
-                                    style="background:#d32f2f"></button>
-                                <button type="button" class="swatch" data-color="#ffffff" title="Putih"
-                                    style="background:#ffffff"></button>
-                                <input type="color" id="bg_color" class="form-control form-control-color"
-                                    value="#1565c0" title="Warna lain">
-                                <span class="text-muted fs-7 ms-1">Kotak terakhir untuk warna lain</span>
-                            </div>
-                        </div>
-
                         <div class="section-label">Ukuran &amp; Jumlah</div>
                         <div id="size_list"></div>
 
@@ -412,9 +526,14 @@
 
                 {{-- 3. Pengaturan Cetak --}}
                 <div class="card card-panel p-4">
-                    <div class="card-title-sm"><span class="step-badge">3</span>Pengaturan Cetak</div>
+                    <button type="button" class="collapse-title collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#print_settings" aria-expanded="false" aria-controls="print_settings">
+                        <span><span class="step-badge">3</span>Pengaturan Cetak</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
 
-                    <div class="row g-3">
+                    <div class="collapse" id="print_settings">
+                    <div class="row g-3 pt-3">
                         <div class="col-6">
                             <div class="section-label">Margin Kertas</div>
                             <div class="input-group input-group-solid">
@@ -430,6 +549,9 @@
                                     min="0" max="10" step="0.5" value="2">
                                 <span class="input-group-text">mm</span>
                             </div>
+                        </div>
+                        <div class="col-12 mt-1">
+                            <div class="text-muted fs-7">Tips: dengan margin 3 mm, border 0 membuat 4R muat 3 per A4.</div>
                         </div>
                         <div class="col-12">
                             <div class="form-check">
@@ -455,6 +577,7 @@
                                 placeholder="Contoh: pasfoto-budi">
                         </div>
                     </div>
+                    </div>
                 </div>
             </div>
 
@@ -464,9 +587,9 @@
                 {{-- Atur Posisi --}}
                 <div class="card card-panel p-4 mb-4">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                        <div class="card-title-sm mb-0"><i class="fas fa-crop-alt text-primary me-2"></i>Atur
-                            Posisi <span class="text-muted fw-normal" id="editor_title"></span></div>
-                        <div class="btn-group btn-group-sm" id="size_tabs"></div>
+                        <div class="card-title-sm mb-0"><i class="fas fa-crop-alt text-primary me-2"></i>Edit
+                            Foto <span class="text-muted fw-normal" id="editor_title"></span></div>
+                        <div id="size_tabs"></div>
                     </div>
 
                     <div class="editor-wrap mb-3">
@@ -479,57 +602,166 @@
                         <span id="edge_warning_text"></span>
                     </div>
 
-                    <div class="d-flex gap-2 mb-3">
-                        <button type="button" class="btn btn-primary btn-sm" id="btn_auto" disabled>
-                            <i class="fas fa-magic me-1"></i> Posisikan Otomatis
-                        </button>
-                        <span class="text-muted fs-7 align-self-center">Seret foto untuk menggeser, scroll untuk
-                            zoom</span>
-                    </div>
-
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="section-label d-flex justify-content-between">
-                                <span>Zoom</span><span class="text-muted fw-normal" id="zoom_val">100%</span>
-                            </label>
-                            <input type="range" class="form-range" id="zoom" min="40" max="500"
-                                step="1" value="100" disabled>
+                    <div id="edit_tools">
+                        <div class="tool-tabs nav" role="tablist">
+                            <button type="button" class="nav-link active" role="tab" data-bs-toggle="pill" data-bs-target="#tab_pos">
+                                <i class="fas fa-arrows-alt"></i><span>Posisi</span>
+                            </button>
+                            <button type="button" class="nav-link" role="tab" data-bs-toggle="pill" data-bs-target="#tab_adj">
+                                <i class="fas fa-sliders-h"></i><span>Koreksi</span>
+                            </button>
+                            <button type="button" class="nav-link" role="tab" data-bs-toggle="pill" data-bs-target="#tab_bg">
+                                <i class="fas fa-fill-drip"></i><span>Latar</span>
+                            </button>
                         </div>
-                        <div class="col-md-6">
-                            <label class="section-label d-flex justify-content-between">
-                                <span>Luruskan (putar)</span><span class="text-muted fw-normal"
-                                    id="rotate_val">0°</span>
-                            </label>
-                            <input type="range" class="form-range" id="rotate" min="-15" max="15"
-                                step="0.5" value="0" disabled>
-                        </div>
-                    </div>
-
-                    <details class="mt-2">
-                        <summary class="text-muted fs-7" style="cursor:pointer">Patokan posisi otomatis (foto
-                            yang dihapus background-nya)</summary>
-                        <div class="row g-3 mt-1">
-                            <div class="col-md-6">
-                                <label class="section-label d-flex justify-content-between">
-                                    <span>Besar kepala</span><span class="text-muted fw-normal"
-                                        id="head_pct_val"></span>
-                                </label>
-                                <input type="range" class="form-range" id="head_pct" min="30" max="75"
-                                    step="1" value="50">
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="tab_pos" role="tabpanel">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="zoom"><i class="fas fa-search-plus"></i>Zoom</label>
+                                        <button type="button" class="ctl-val" data-reset="zoom" data-default="100"
+                                            title="Klik untuk mengembalikan"><span id="zoom_val">100%</span></button>
+                                    </div>
+                                    <input type="range" class="form-range" id="zoom" min="40" max="500" step="1" value="100" disabled>
+                                </div>
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="rotate"><i class="fas fa-ruler-combined"></i>Luruskan</label>
+                                        <button type="button" class="ctl-val" data-reset="rotate" data-default="0"
+                                            title="Klik untuk mengembalikan"><span id="rotate_val">0°</span></button>
+                                    </div>
+                                    <input type="range" class="form-range" id="rotate" min="-45" max="45" step="0.5" value="0" disabled>
+                                </div>
+                                <div class="tool-grid cols-3">
+                                    <button type="button" class="tool-btn" id="btn_rot_left">
+                                        <i class="fas fa-undo"></i><span>Putar kiri</span>
+                                    </button>
+                                    <button type="button" class="tool-btn" id="btn_rot_right">
+                                        <i class="fas fa-redo"></i><span>Putar kanan</span>
+                                    </button>
+                                    <button type="button" class="tool-btn" id="btn_flip">
+                                        <i class="fas fa-arrows-alt-h"></i><span>Cermin</span>
+                                    </button>
+                                </div>
+                                <div class="tool-grid cols-2">
+                                    <button type="button" class="tool-btn" id="btn_auto" disabled>
+                                        <i class="fas fa-sync-alt"></i><span>Reset posisi</span>
+                                    </button>
+                                    <button type="button" class="tool-btn" id="btn_all_sizes" disabled>
+                                        <i class="fas fa-clone"></i><span>Samakan ke semua ukuran</span>
+                                    </button>
+                                </div>
+                                <div class="ctl-hint">Seret foto untuk menggeser. Posisi dan zoom disimpan per ukuran.</div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="section-label d-flex justify-content-between">
-                                    <span>Jarak atas kepala</span><span class="text-muted fw-normal"
-                                        id="top_pct_val"></span>
+
+                            <div class="tab-pane fade" id="tab_adj" role="tabpanel">
+                                <div class="row gx-3">
+<div class="col-6">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="adj_bright"><i class="fas fa-sun"></i>Kecerahan</label>
+                                        <button type="button" class="ctl-val" data-reset="adj_bright" data-default="0"
+                                            title="Klik untuk mengembalikan"><span id="adj_bright_val">0</span></button>
+                                    </div>
+                                    <input type="range" class="form-range adj" id="adj_bright" data-key="bright" min="-50" max="50" step="1" value="0">
+                                </div>
+</div>
+<div class="col-6">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="adj_contrast"><i class="fas fa-adjust"></i>Kontras</label>
+                                        <button type="button" class="ctl-val" data-reset="adj_contrast" data-default="0"
+                                            title="Klik untuk mengembalikan"><span id="adj_contrast_val">0</span></button>
+                                    </div>
+                                    <input type="range" class="form-range adj" id="adj_contrast" data-key="contrast" min="-50" max="50" step="1" value="0">
+                                </div>
+</div>
+<div class="col-6">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="adj_sat"><i class="fas fa-tint"></i>Saturasi</label>
+                                        <button type="button" class="ctl-val" data-reset="adj_sat" data-default="0"
+                                            title="Klik untuk mengembalikan"><span id="adj_sat_val">0</span></button>
+                                    </div>
+                                    <input type="range" class="form-range adj" id="adj_sat" data-key="sat" min="-50" max="50" step="1" value="0">
+                                </div>
+</div>
+<div class="col-6">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="adj_warm"><i class="fas fa-thermometer-half"></i>Kehangatan</label>
+                                        <button type="button" class="ctl-val" data-reset="adj_warm" data-default="0"
+                                            title="Klik untuk mengembalikan"><span id="adj_warm_val">0</span></button>
+                                    </div>
+                                    <input type="range" class="form-range adj" id="adj_warm" data-key="warm" min="-50" max="50" step="1" value="0">
+                                </div>
+</div>
+                                </div>
+                                <div class="tool-grid cols-2">
+                                    <button type="button" class="tool-btn" id="btn_adj_reset">
+                                        <i class="fas fa-sync-alt"></i><span>Reset koreksi</span>
+                                    </button>
+                                    <button type="button" class="tool-btn" id="btn_adj_all">
+                                        <i class="fas fa-images"></i><span>Terapkan ke semua foto</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="tab_bg" role="tabpanel">
+                                <label class="bg-switch" for="remove_bg">
+                                    <span>
+                                        <span class="d-block fw-semibold">Hapus background</span>
+                                        <span class="d-block ctl-hint text-start" id="remove_bg_status"></span>
+                                    </span>
+                                    <span class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" id="remove_bg">
+                                    </span>
                                 </label>
-                                <input type="range" class="form-range" id="top_pct" min="2" max="25"
-                                    step="1" value="10">
+                                <div class="ctl-hint" id="bg_hint">Nyalakan untuk mengganti warna latar foto ini.</div>
+
+                                <div id="color_section">
+                                    <div class="color-row">
+                                    <div class="color-item">
+                                        <button type="button" class="swatch" data-color="#d32f2f" title="Merah" style="background:#d32f2f"></button>
+                                        <span>Merah</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <button type="button" class="swatch" data-color="#1565c0" title="Biru" style="background:#1565c0"></button>
+                                        <span>Biru</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <button type="button" class="swatch" data-color="#ffffff" title="Putih" style="background:#ffffff"></button>
+                                        <span>Putih</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <button type="button" class="swatch" data-color="#ffd600" title="Kuning" style="background:#ffd600"></button>
+                                        <span>Kuning</span>
+                                    </div>
+                                    <div class="color-item">
+                                        <input type="color" id="bg_color" class="form-control form-control-color" value="#1565c0" title="Warna lain">
+                                        <span>Lainnya</span>
+                                    </div>
+                                    </div>
+                                </div>
+
+                                <div id="bg_tools">
+                                <div class="ctl">
+                                    <div class="ctl-head">
+                                        <label for="refine"><i class="fas fa-magic"></i>Rapikan tepi</label>
+                                        <button type="button" class="ctl-val" data-reset="refine" data-default="40"
+                                            title="Klik untuk mengembalikan"><span id="refine_val">40%</span></button>
+                                    </div>
+                                    <input type="range" class="form-range" id="refine" min="0" max="100" step="5" value="40">
+                                </div>
+                                    <div class="tool-grid cols-1">
+                                    <button type="button" class="tool-btn" id="btn_brush">
+                                        <i class="fas fa-paint-brush"></i><span>Rapikan manual dengan kuas</span>
+                                    </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="text-muted fs-7">Diukur dari tinggi pas foto. Garis putus-putus di foto
-                            menunjukkan patokan ini. Foto tanpa hapus background diposisikan di tengah dan
-                            memenuhi bingkai.</div>
-                    </details>
+                    </div>
                 </div>
 
                 {{-- Pratinjau Cetak --}}
@@ -566,6 +798,71 @@
         </div>
     </div>
 
+    {{-- Tanpa class "fade" agar buka/tutup langsung, tidak tersangkut jika proses sangat cepat --}}
+    <div class="modal" id="bg_modal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 text-center p-4" role="status" aria-live="polite">
+                <canvas id="bg_modal_thumb" width="180" height="240" class="rounded shadow-sm mx-auto mb-3"
+                    style="width:90px;height:120px"></canvas>
+                <div class="spinner-border text-primary mx-auto mb-3"></div>
+                <h5 class="fw-bold mb-1">Sedang menghapus background</h5>
+                <div class="text-muted fs-7 mb-3">Mohon tunggu dan jangan tutup halaman ini.</div>
+                <div class="d-flex justify-content-between fs-7 mb-1">
+                    <span id="ai_status_text">Memproses...</span>
+                    <span id="ai_status_pct"></span>
+                </div>
+                <div class="progress mb-3" style="height: 6px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="ai_progress"
+                        style="width: 100%"></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light" id="btn_bg_cancel">Batalkan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="brush_modal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header py-2">
+                    <h5 class="modal-title fw-bold">Rapikan Manual</h5>
+                    <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Selesai</button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="brush_stage"><canvas id="brush_canvas"></canvas></div>
+                </div>
+                <div class="modal-footer d-block py-2">
+                    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-center mb-2">
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-danger brush-mode active" data-mode="erase">
+                                <i class="fas fa-eraser me-1"></i>Hapus</button>
+                            <button type="button" class="btn btn-outline-success brush-mode" data-mode="restore">
+                                <i class="fas fa-paint-brush me-1"></i>Kembalikan</button>
+                            <button type="button" class="btn btn-outline-secondary brush-mode" data-mode="pan">
+                                <i class="fas fa-hand-paper me-1"></i>Geser</button>
+                        </div>
+                        <button type="button" class="btn btn-light btn-sm" id="btn_undo"><i class="fas fa-undo me-1"></i>Undo</button>
+                        <button type="button" class="btn btn-light btn-sm" id="btn_paint_reset">Reset kuas</button>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" id="brush_ghost" checked>
+                            <label class="form-check-label fs-7" for="brush_ghost">Bayangan foto asli</label>
+                        </div>
+                    </div>
+                    <div class="row g-2 fs-7">
+                        <div class="col-6 col-md-4">Ukuran kuas
+                            <input type="range" class="form-range" id="brush_size" min="5" max="120" value="35">
+                        </div>
+                        <div class="col-6 col-md-4">Kelembutan tepi kuas
+                            <input type="range" class="form-range" id="brush_soft" min="0" max="90" value="30">
+                        </div>
+                        <div class="col-12 col-md-4">Zoom
+                            <input type="range" class="form-range" id="brush_zoom" min="100" max="800" value="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -578,12 +875,16 @@
             const A4_H = 297;
             const PDF_DPI = 300;
             const PREVIEW_PX_PER_MM = 2;
-            const MAX_INPUT_SIZE = 1600; // foto diperkecil dulu agar AI lebih cepat
+            const MAX_INPUT_SIZE = 2400; // cukup tajam untuk 4R pada 300 DPI
+            const NO_ADJ = { bright: 0, contrast: 0, sat: 0, warm: 0 };
 
             const DEFAULT_SIZES = [
                 { id: '2x3', w: 2, h: 3 },
                 { id: '3x4', w: 3, h: 4 },
-                { id: '4x6', w: 4, h: 6 }
+                { id: '4x6', w: 4, h: 6 },
+                { id: '2R', name: '2R', w: 6, h: 9 },
+                { id: '3R', name: '3R', w: 8.9, h: 12.7 },
+                { id: '4R', name: '4R', w: 10.2, h: 15.2 }
             ];
 
             const el = (id) => document.getElementById(id);
@@ -591,10 +892,13 @@
 
             /*
              * Satu foto:
-             * { id, blob, url, img, w, h,           -> foto asli (sudah dirapikan rotasinya)
-             *   cutout, head, edges,                -> hasil hapus background
-             *   removeBg, status, color, qty,       -> pengaturan per foto
-             *   baseK, zoom, rotate, pos }          -> posisi di bingkai
+             * { id, img, w, h,                  -> foto asli (canvas)
+             *   aiAlpha, baseAlpha,             -> mask AI & mask setelah dirapikan
+             *   paintT, paintW, undo,           -> koreksi kuas manual
+             *   clean, cut, edges,        -> warna tepi bersih & hasil potongan
+             *   removeBg, status, color, qty,   -> pengaturan per foto
+             *   adj, adjCanvas,                 -> koreksi warna
+             *   angle, views }                  -> luruskan & posisi per ukuran
              * status: 'ready' | 'queued' | 'processing' | 'error'
              */
             let photos = [];
@@ -603,15 +907,16 @@
             let sizes = [];
             let activeSizeId = '3x4';
             let lastColor = '#1565c0';
+            let lastRefine = 40;
             let bgModule = null;
             let queueRunning = false;
             let busy = false;
             let previewTimer = null;
 
             const activePhoto = () => photos.find(p => p.id === activeId) || null;
-            const hasCutout = (p) => !!(p && p.removeBg && p.cutout && p.head);
+            const hasCutout = (p) => !!(p && p.removeBg && p.cut);
             const totalQty = (p) => sizes.reduce((sum, s) => sum + (p.qty[s.id] || 0), 0);
-            const needsAi = (p) => p.removeBg && !p.cutout && p.status !== 'error';
+            const needsAi = (p) => p.removeBg && !p.aiAlpha && p.status !== 'error';
 
             /* =============== Pengaturan umum =============== */
             function num(id, fallback = 0) {
@@ -625,9 +930,7 @@
                     border: num('white_border', 2),
                     cutStyle: el('cut_style').value,
                     allowRotate: el('allow_rotate').checked,
-                    autoRemove: el('auto_remove').checked,
-                    headPct: num('head_pct', 50),
-                    topPct: num('top_pct', 10),
+                    refine: num('refine', 40),
                     filename: el('file_name').value.trim() || 'pas-foto'
                 };
             }
@@ -641,9 +944,7 @@
                         border: s.border,
                         cutStyle: s.cutStyle,
                         allowRotate: s.allowRotate,
-                        autoRemove: s.autoRemove,
-                        headPct: s.headPct,
-                        topPct: s.topPct,
+                        refine: lastRefine,
                         customSizes: sizes.filter(x => x.custom).map(x => ({ w: x.w, h: x.h }))
                     }));
                 } catch (e) {}
@@ -662,25 +963,23 @@
                 if (saved.border !== undefined) el('white_border').value = saved.border;
                 if (saved.cutStyle) el('cut_style').value = saved.cutStyle;
                 if (saved.allowRotate !== undefined) el('allow_rotate').checked = saved.allowRotate;
-                if (saved.autoRemove !== undefined) el('auto_remove').checked = saved.autoRemove;
-                if (saved.headPct) el('head_pct').value = saved.headPct;
-                if (saved.topPct) el('top_pct').value = saved.topPct;
+                if (saved.refine !== undefined) lastRefine = saved.refine;
                 (saved.customSizes || []).forEach(c => addSize(c.w, c.h, false));
             }
 
             /* =============== Ukuran =============== */
             function sizeLabel(s) {
                 const f = (v) => String(v).replace('.', ',');
-                return `${f(s.w)} × ${f(s.h)} cm`;
+                const dim = `${f(s.w)} × ${f(s.h)} cm`;
+                return s.name ? `${s.name} (${dim})` : dim;
             }
 
             function addSize(w, h, notify = true) {
-                const id = `${w}x${h}`;
-                if (sizes.some(s => s.id === id)) {
+                if (sizes.some(s => s.w === w && s.h === h)) {
                     if (notify) Swal.fire('Sudah ada', 'Ukuran ini sudah ada di daftar.', 'info');
                     return;
                 }
-                sizes.push({ id, w, h, custom: true });
+                sizes.push({ id: `${w}x${h}`, w, h, custom: true });
             }
 
             /* =============== Membaca foto =============== */
@@ -693,17 +992,28 @@
                 });
             }
 
+            function makeCanvas(w, h) {
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                return c;
+            }
+
+            const canvasToBlob = (c) => new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
+
             // Gambar ulang lewat canvas: rotasi foto HP ikut benar & ukurannya diperkecil
             async function normalizeImage(file) {
                 const url = URL.createObjectURL(file);
                 try {
                     const img = await loadImage(url);
                     const scale = Math.min(1, MAX_INPUT_SIZE / Math.max(img.naturalWidth, img.naturalHeight));
-                    const c = document.createElement('canvas');
-                    c.width = Math.round(img.naturalWidth * scale);
-                    c.height = Math.round(img.naturalHeight * scale);
-                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                    return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
+                    const c = makeCanvas(Math.round(img.naturalWidth * scale), Math.round(img.naturalHeight * scale));
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#ffffff'; // PNG transparan jadi putih, bukan hitam
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, c.width, c.height);
+                    return c;
                 } finally {
                     URL.revokeObjectURL(url);
                 }
@@ -716,33 +1026,35 @@
                     return;
                 }
 
-                const s = getSettings();
                 let firstNew = null;
                 let failed = 0;
 
                 for (const file of files) {
                     try {
-                        const blob = await normalizeImage(file);
-                        const url = URL.createObjectURL(blob);
-                        const img = await loadImage(url);
+                        const img = await normalizeImage(file);
                         const p = {
                             id: ++uid,
-                            blob, url, img,
-                            w: img.naturalWidth,
-                            h: img.naturalHeight,
-                            cutout: null,
-                            head: null,
+                            img,
+                            w: img.width,
+                            h: img.height,
+                            aiAlpha: null,
+                            baseAlpha: null,
+                            paintT: null,
+                            paintW: null,
+                            undo: [],
+                            clean: null,
+                            cut: null,
                             edges: null,
-                            removeBg: s.autoRemove,
-                            status: s.autoRemove ? 'queued' : 'ready',
+                            removeBg: false,
+                            status: 'ready',
                             color: lastColor,
+                            refine: lastRefine,
                             qty: {},
-                            baseK: 1,
-                            zoom: 100,
-                            rotate: 0,
-                            pos: { ox: 0, oy: 0.5 }
+                            adj: { ...NO_ADJ },
+                            adjCanvas: null,
+                            angle: 0,
+                            views: {}
                         };
-                        autoPosition(p);
                         photos.push(p);
                         if (!firstNew) firstNew = p;
                     } catch (e) {
@@ -752,19 +1064,15 @@
 
                 if (firstNew) selectPhoto(firstNew.id);
                 if (failed) Swal.fire('Perhatian', `${failed} file tidak bisa dibaca dan dilewati.`, 'warning');
-                runQueue();
             }
 
             function removePhoto(id) {
                 const idx = photos.findIndex(p => p.id === id);
                 if (idx < 0) return;
-                const p = photos[idx];
-                if (p.status === 'processing') {
+                if (photos[idx].status === 'processing') {
                     Swal.fire('Tunggu sebentar', 'Foto ini sedang diproses. Hapus setelah selesai.', 'info');
                     return;
                 }
-                URL.revokeObjectURL(p.url);
-                if (p.cutout) URL.revokeObjectURL(p.cutout.src);
                 photos.splice(idx, 1);
                 if (activeId === id) {
                     const next = photos[idx] || photos[idx - 1];
@@ -773,14 +1081,237 @@
                 selectPhoto(activeId);
             }
 
+            /* =============== Putar 90° & cermin =============== */
+            // op: 'left' | 'right' | 'flip'
+            function turnCanvas(src, op) {
+                const swap = op !== 'flip';
+                const c = makeCanvas(swap ? src.height : src.width, swap ? src.width : src.height);
+                const ctx = c.getContext('2d');
+                if (op === 'right') {
+                    ctx.translate(c.width, 0);
+                    ctx.rotate(Math.PI / 2);
+                } else if (op === 'left') {
+                    ctx.translate(0, c.height);
+                    ctx.rotate(-Math.PI / 2);
+                } else {
+                    ctx.translate(c.width, 0);
+                    ctx.scale(-1, 1);
+                }
+                ctx.drawImage(src, 0, 0);
+                return c;
+            }
+
+            function turnPlane(a, w, h, op) {
+                if (!a) return null;
+                const out = new Uint8Array(a.length);
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        let n;
+                        if (op === 'right') n = x * h + (h - 1 - y);
+                        else if (op === 'left') n = (w - 1 - x) * h + y;
+                        else n = y * w + (w - 1 - x);
+                        out[n] = a[y * w + x];
+                    }
+                }
+                return out;
+            }
+
+            function turnPhoto(op) {
+                const p = activePhoto();
+                if (!p) return;
+                if (p.status === 'processing') {
+                    Swal.fire('Tunggu sebentar', 'Foto ini sedang diproses.', 'info');
+                    return;
+                }
+                ['aiAlpha', 'baseAlpha', 'paintT', 'paintW'].forEach(k => p[k] = turnPlane(p[k], p.w, p.h, op));
+                p.img = turnCanvas(p.img, op);
+                if (p.clean) p.clean = turnCanvas(p.clean, op);
+                if (p.cut) p.cut = turnCanvas(p.cut, op);
+                p.w = p.img.width;
+                p.h = p.img.height;
+                p.undo = [];
+                p.views = {};
+                p.angle = 0;
+                p.adjCanvas = null;
+                if (p.cut) p.edges = findEdges(p.cut);
+                syncControls();
+                refreshAll();
+            }
+
+            /* =============== Rapikan tepi hasil AI =============== */
+            // Filter min / rata-rata terpisah (horizontal lalu vertikal)
+            function filterPlane(a, w, h, r, mode) {
+                if (r < 1) return a;
+                const pass = (src, len, lines, step, stride) => {
+                    const out = new Uint8Array(src.length);
+                    for (let l = 0; l < lines; l++) {
+                        const base = l * stride;
+                        for (let i = 0; i < len; i++) {
+                            let v = mode === 'min' ? 255 : 0;
+                            for (let k = -r; k <= r; k++) {
+                                const j = Math.min(len - 1, Math.max(0, i + k));
+                                const s = src[base + j * step];
+                                if (mode === 'min') { if (s < v) v = s; } else v += s;
+                            }
+                            out[base + i * step] = mode === 'min' ? v : Math.round(v / (2 * r + 1));
+                        }
+                    }
+                    return out;
+                };
+                return pass(pass(a, w, h, 1, w), h, w, w, 1);
+            }
+
+            // Ganti warna piksel tepi (masih tercampur latar lama) dengan warna badan di dekatnya
+            function cleanEdgeColors(p, strength) {
+                const { w, h, aiAlpha, baseAlpha } = p;
+                const c = makeCanvas(w, h);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(p.img, 0, 0);
+                if (strength <= 0) return c;
+
+                const data = ctx.getImageData(0, 0, w, h);
+                const src = new Uint8ClampedArray(data.data);
+                const d = data.data;
+                const R = Math.max(3, Math.round(Math.max(w, h) / 300));
+                const inner = filterPlane(aiAlpha, w, h, 2, 'min'); // area yang pasti badan
+
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const i = y * w + x;
+                        if (baseAlpha[i] === 0 || inner[i] >= 250) continue;
+                        let r = 0, g = 0, b = 0, n = 0;
+                        for (let yy = Math.max(0, y - R); yy <= Math.min(h - 1, y + R); yy += 2) {
+                            for (let xx = Math.max(0, x - R); xx <= Math.min(w - 1, x + R); xx += 2) {
+                                const j = yy * w + xx;
+                                if (inner[j] < 250) continue;
+                                r += src[j * 4];
+                                g += src[j * 4 + 1];
+                                b += src[j * 4 + 2];
+                                n++;
+                            }
+                        }
+                        if (!n) continue;
+                        const mix = strength * (1 - baseAlpha[i] / 255 * 0.5);
+                        d[i * 4] += (r / n - d[i * 4]) * mix;
+                        d[i * 4 + 1] += (g / n - d[i * 4 + 1]) * mix;
+                        d[i * 4 + 2] += (b / n - d[i * 4 + 2]) * mix;
+                    }
+                }
+                ctx.putImageData(data, 0, 0);
+                return c;
+            }
+
+            function refineMask(p) {
+                const s = p.refine / 100;
+                const { w, h } = p;
+                const lo = 100 * s;          // buang sisa semi-transparan yang samar
+                const hi = 255 - 50 * s;
+                let a = new Uint8Array(p.aiAlpha.length);
+                for (let i = 0; i < a.length; i++) {
+                    a[i] = Math.max(0, Math.min(255, Math.round((p.aiAlpha[i] - lo) / (hi - lo) * 255)));
+                }
+                const scale = Math.max(w, h) / 1200;
+                a = filterPlane(a, w, h, Math.round(s * 2 * scale), 'min');   // kikis tepi
+                a = filterPlane(a, w, h, s > 0 ? Math.max(1, Math.round(scale)) : 0, 'avg'); // haluskan
+                p.baseAlpha = a;
+                p.clean = cleanEdgeColors(p, s);
+                p.cut = makeCanvas(w, h);
+                composeRegion(p, 0, 0, w, h);
+            }
+
+            // Gabungkan warna + mask + goresan kuas ke p.cut (hanya area yang diminta)
+            function composeRegion(p, x, y, w, h) {
+                const read = (src) => {
+                    const c = makeCanvas(w, h);
+                    const ctx = c.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(src, x, y, w, h, 0, 0, w, h);
+                    return ctx.getImageData(0, 0, w, h);
+                };
+                const out = read(p.clean);
+                const d = out.data;
+                const orig = p.paintW ? read(p.img).data : null;
+
+                for (let yy = 0; yy < h; yy++) {
+                    for (let xx = 0; xx < w; xx++) {
+                        const i = (y + yy) * p.w + (x + xx);
+                        const o = (yy * w + xx) * 4;
+                        let a = p.baseAlpha[i];
+                        if (orig && p.paintW[i]) {
+                            const m = p.paintW[i] / 255;
+                            a += (p.paintT[i] - a) * m;
+                            if (p.paintT[i]) { // dikembalikan: pakai warna asli
+                                d[o] += (orig[o] - d[o]) * m;
+                                d[o + 1] += (orig[o + 1] - d[o + 1]) * m;
+                                d[o + 2] += (orig[o + 2] - d[o + 2]) * m;
+                            }
+                        }
+                        d[o + 3] = a;
+                    }
+                }
+                p.cut.getContext('2d').putImageData(out, x, y);
+                p.adjCanvas = null;
+            }
+
+            /* =============== Koreksi warna =============== */
+            const hasAdj = (p) => Object.values(p.adj).some(v => v !== 0);
+
+            function sourceOf(p) {
+                const src = hasCutout(p) ? p.cut : p.img;
+                if (!hasAdj(p)) return src;
+                if (p.adjCanvas && p.adjFrom === src) return p.adjCanvas;
+
+                const c = makeCanvas(p.w, p.h);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(src, 0, 0);
+                const data = ctx.getImageData(0, 0, p.w, p.h);
+                const d = data.data;
+                const { bright, contrast, sat, warm } = p.adj;
+                const cf = 1 + contrast / 100;
+                const sf = 1 + sat / 50;
+                const lut = [warm * 0.6, 0, -warm * 0.6].map(shift => {
+                    const t = new Uint8ClampedArray(256);
+                    for (let v = 0; v < 256; v++) t[v] = (v - 128) * cf + 128 + bright * 1.2 + shift;
+                    return t;
+                });
+                for (let i = 0; i < d.length; i += 4) {
+                    const r = lut[0][d[i]], g = lut[1][d[i + 1]], b = lut[2][d[i + 2]];
+                    const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                    d[i] = gray + (r - gray) * sf;
+                    d[i + 1] = gray + (g - gray) * sf;
+                    d[i + 2] = gray + (b - gray) * sf;
+                }
+                ctx.putImageData(data, 0, 0);
+                p.adjCanvas = c;
+                p.adjFrom = src;
+                return c;
+            }
+
             /* =============== Hapus background (AI), satu per satu =============== */
+            // Modal tampil selama ada foto yang sedang diproses dan masih ingin dihapus latarnya
+            function syncBgModal() {
+                const modal = bootstrap.Modal.getOrCreateInstance(el('bg_modal'));
+                const p = photos.find(x => x.status === 'processing' && x.removeBg);
+                if (!p) {
+                    modal.hide();
+                    return;
+                }
+                const thumb = el('bg_modal_thumb');
+                const ctx = thumb.getContext('2d');
+                const k = Math.max(thumb.width / p.w, thumb.height / p.h);
+                ctx.drawImage(p.img, (thumb.width - p.w * k) / 2, (thumb.height - p.h * k) / 2, p.w * k, p.h * k);
+                modal.show();
+            }
+
             function setAiStatus(text, pct = null) {
-                el('ai_status').style.display = text ? 'block' : 'none';
                 el('ai_status_text').textContent = text || '';
                 el('ai_status_pct').textContent = pct === null ? '' : pct + '%';
                 el('ai_progress').style.width = (pct === null ? 100 : pct) + '%';
                 el('ai_progress').classList.toggle('progress-bar-animated', pct === null);
+                syncBgModal();
             }
+
+            // Beri browser kesempatan menampilkan modal sebelum proses berat dimulai
+            const nextPaint = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 
             async function runQueue() {
                 if (queueRunning) return;
@@ -798,13 +1329,14 @@
                         p.status = 'processing';
                         setAiStatus(label);
                         refreshAll();
+                        await nextPaint();
 
                         try {
                             if (!bgModule) {
                                 setAiStatus('Memuat AI penghapus background...');
                                 bgModule = await import(BG_REMOVAL_URL);
                             }
-                            const result = await bgModule.removeBackground(p.blob, {
+                            const result = await bgModule.removeBackground(await canvasToBlob(p.img), {
                                 model: 'isnet_fp16',
                                 output: { format: 'image/png' },
                                 progress: (key, current, total) => {
@@ -818,16 +1350,24 @@
                             });
 
                             if (!photos.includes(p)) continue; // foto sudah dihapus
-                            p.cutout = await loadImage(URL.createObjectURL(result));
-                            Object.assign(p, analyzeCutout(p.cutout));
+                            const url = URL.createObjectURL(result);
+                            const mask = makeCanvas(p.w, p.h);
+                            const mctx = mask.getContext('2d');
+                            mctx.drawImage(await loadImage(url), 0, 0, p.w, p.h);
+                            URL.revokeObjectURL(url);
+                            const rgba = mctx.getImageData(0, 0, p.w, p.h).data;
+                            p.aiAlpha = new Uint8Array(p.w * p.h);
+                            for (let i = 0; i < p.aiAlpha.length; i++) p.aiAlpha[i] = rgba[i * 4 + 3];
+                            setAiStatus('Merapikan hasil...');
+                            await nextPaint();
+                            refineMask(p);
+                            p.edges = findEdges(p.cut);
                             p.status = 'ready';
-                            if (p.removeBg) autoPosition(p);
                         } catch (err) {
                             console.error(err);
                             errors++;
                             p.status = 'error';
                             p.removeBg = false;
-                            autoPosition(p);
                         }
                         if (p.id === activeId) syncControls();
                         refreshAll();
@@ -846,130 +1386,61 @@
                 }
             }
 
-            /* =============== Deteksi posisi kepala =============== */
-            function analyzeCutout(cutout) {
-                const iw = cutout.naturalWidth;
-                const ih = cutout.naturalHeight;
+            /* =============== Cek tepi hasil potongan =============== */
+            // Apakah badan menyentuh tepi foto asli (untuk peringatan potongan)
+            function findEdges(cutout) {
                 const SW = 200;
-                const sf = SW / iw;
-                const SH = Math.max(1, Math.round(ih * sf));
-
-                const c = document.createElement('canvas');
-                c.width = SW;
-                c.height = SH;
-                const ctx = c.getContext('2d');
+                const SH = Math.max(1, Math.round(cutout.height * SW / cutout.width));
+                const ctx = makeCanvas(SW, SH).getContext('2d');
                 ctx.drawImage(cutout, 0, 0, SW, SH);
                 const data = ctx.getImageData(0, 0, SW, SH).data;
-
-                const L = new Array(SH).fill(-1);
-                const R = new Array(SH).fill(-1);
-                const W = new Array(SH).fill(0);
+                const solid = (x, y) => data[(y * SW + x) * 4 + 3] > 128;
+                const edges = { bottom: false, left: false, right: false };
+                for (let x = 0; x < SW; x++) edges.bottom = edges.bottom || solid(x, SH - 1);
                 for (let y = 0; y < SH; y++) {
-                    for (let x = 0; x < SW; x++) {
-                        if (data[(y * SW + x) * 4 + 3] > 128) {
-                            if (L[y] < 0) L[y] = x;
-                            R[y] = x;
-                        }
-                    }
-                    if (L[y] >= 0) W[y] = R[y] - L[y] + 1;
+                    edges.left = edges.left || solid(0, y);
+                    edges.right = edges.right || solid(SW - 1, y);
                 }
-
-                const top = W.findIndex(w => w >= 3);
-                const bottom = SH - 1 - [...W].reverse().findIndex(w => w >= 3);
-                if (top < 0) {
-                    return { head: { cx: iw / 2, cy: ih * 0.3, h: ih * 0.4 }, edges: null };
-                }
-
-                // Cari bahu: lebar tiba-tiba melonjak dibanding lebar kepala
-                let headW = 0;
-                let shoulderY = -1;
-                for (let y = top; y <= bottom; y++) {
-                    if (headW > 0 && y - top > headW * 0.7 && W[y] > headW * 1.5) {
-                        shoulderY = y;
-                        break;
-                    }
-                    if (W[y] > headW) headW = W[y];
-                }
-
-                // Leher = bagian tersempit antara kepala dan bahu
-                let neckY;
-                if (shoulderY > 0) {
-                    let minW = Infinity;
-                    neckY = shoulderY;
-                    for (let y = Math.round(top + headW * 0.6); y < shoulderY; y++) {
-                        if (W[y] > 0 && W[y] < minW) {
-                            minW = W[y];
-                            neckY = y;
-                        }
-                    }
-                } else {
-                    neckY = top + headW * 1.3;
-                }
-
-                let headH = neckY - top;
-                if (headH < headW * 0.9 || headH > headW * 1.8) headH = headW * 1.3;
-                headH = Math.min(headH, bottom - top + 1);
-
-                // Titik tengah kepala (patokan kiri-kanan)
-                let sum = 0, n = 0;
-                for (let y = top; y < top + headH * 0.8 && y <= bottom; y++) {
-                    if (W[y] > 0) {
-                        sum += (L[y] + R[y]) / 2;
-                        n++;
-                    }
-                }
-                const cx = n ? sum / n : SW / 2;
-
-                return {
-                    head: { cx: cx / sf, cy: (top + headH / 2) / sf, h: headH / sf },
-                    edges: {
-                        bottom: W[SH - 1] > 0,
-                        left: L.some(v => v === 0),
-                        right: R.some(v => v === SW - 1)
-                    }
-                };
+                return edges;
             }
 
-            /* =============== Posisi =============== */
-            // pos & ukuran dalam satuan "tinggi pas foto"
-            function autoPosition(p) {
-                const s = getSettings();
-                if (hasCutout(p)) {
-                    const target = s.headPct / 100;
-                    p.baseK = target / p.head.h;
-                    p.pos = { ox: 0, oy: s.topPct / 100 + target / 2 };
-                } else {
-                    // Tanpa hapus background: foto di tengah & memenuhi bingkai
-                    const used = sizes.filter(x => (p.qty[x.id] || 0) > 0);
-                    const list = used.length ? used : sizes;
-                    const maxRatio = Math.max(...list.map(x => x.w / x.h));
-                    p.baseK = Math.max(maxRatio / p.w, 1 / p.h);
-                    p.pos = { ox: 0, oy: 0.5 };
-                }
-                p.zoom = 100;
-                p.rotate = 0;
+            /* =============== Posisi (disimpan per ukuran) =============== */
+            // pos & skala dalam satuan "tinggi pas foto".
+            // Posisi awal sama dengan atau tanpa hapus background: di tengah & memenuhi bingkai.
+            function baseScale(p, size) {
+                return Math.max(size.w / size.h / p.w, 1 / p.h);
             }
 
-            function drawPhoto(ctx, Wpx, Hpx, p) {
+            function getView(p, size) {
+                if (!p.views[size.id]) p.views[size.id] = { zoom: 100, ox: 0, oy: 0.5 };
+                return p.views[size.id];
+            }
+
+            function resetView(p, size) {
+                delete p.views[size.id];
+                p.angle = 0;
+            }
+
+            function drawPhoto(ctx, Wpx, Hpx, p, size) {
                 const cut = hasCutout(p);
+                const v = getView(p, size);
                 ctx.fillStyle = cut ? p.color : '#ffffff';
                 ctx.fillRect(0, 0, Wpx, Hpx);
 
-                const img = cut ? p.cutout : p.img;
-                const cx = cut ? p.head.cx : p.w / 2;
-                const cy = cut ? p.head.cy : p.h / 2;
-                const k = p.baseK * p.zoom / 100 * Hpx;
+                const cx = p.w / 2;
+                const cy = p.h / 2;
+                const k = baseScale(p, size) * v.zoom / 100 * Hpx;
 
                 ctx.save();
                 ctx.beginPath();
                 ctx.rect(0, 0, Wpx, Hpx);
                 ctx.clip();
-                ctx.translate(Wpx / 2 + p.pos.ox * Hpx, p.pos.oy * Hpx);
-                ctx.rotate(p.rotate * Math.PI / 180);
+                ctx.translate(Wpx / 2 + v.ox * Hpx, v.oy * Hpx);
+                ctx.rotate(p.angle * Math.PI / 180);
                 ctx.scale(k, k);
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
-                ctx.drawImage(img, -cx, -cy);
+                ctx.drawImage(sourceOf(p), -cx, -cy);
                 ctx.restore();
             }
 
@@ -1006,7 +1477,7 @@
 
                 list.querySelectorAll('canvas.photo-thumb').forEach(c => {
                     const p = photos.find(x => x.id === Number(c.dataset.id));
-                    if (p) drawPhoto(c.getContext('2d'), c.width, c.height, p);
+                    if (p) drawPhoto(c.getContext('2d'), c.width, c.height, p, { id: '3x4', w: 3, h: 4 });
                 });
             }
 
@@ -1017,14 +1488,20 @@
                 el('active_title').textContent = p ? `Foto ${idx}` : 'Foto';
                 el('editor_title').textContent = p ? `· Foto ${idx}` : '';
                 el('photo_settings').style.display = p ? 'block' : 'none';
+                el('edit_tools').style.display = p ? 'block' : 'none';
                 el('no_photo_note').style.display = p ? 'none' : 'block';
                 if (!p) return;
 
                 el('remove_bg').checked = p.removeBg;
                 el('color_section').style.display = p.removeBg ? 'block' : 'none';
+                el('bg_hint').style.display = p.removeBg ? 'none' : 'block';
+                el('bg_tools').style.display = p.removeBg && p.cut ? 'block' : 'none';
+                el('refine').value = p.refine;
                 el('bg_color').value = p.color;
-                el('zoom').value = p.zoom;
-                el('rotate').value = p.rotate;
+                el('zoom').value = getView(p, activeSize()).zoom;
+                el('rotate').value = p.angle;
+                Object.keys(NO_ADJ).forEach(k => el('adj_' + k).value = p.adj[k]);
+                updateSliderLabels();
 
                 const st = {
                     processing: '(sedang diproses...)',
@@ -1060,17 +1537,18 @@
                 const used = p ? sizes.filter(s => (p.qty[s.id] || 0) > 0) : [];
                 const list = used.length ? used : sizes;
                 if (!list.some(s => s.id === activeSizeId)) activeSizeId = list[0].id;
+                const warn = (s) => p && edgeMessage(p, s) ? ' <i class="fas fa-exclamation-triangle text-warning"></i>' : '';
 
                 el('size_tabs').innerHTML = list.map(s => `
-                    <button type="button" class="btn btn-outline-secondary size-tab ${s.id === activeSizeId ? 'active' : ''}" data-id="${s.id}">
-                        ${sizeLabel(s).replace(' cm', '')}
+                    <button type="button" class="btn btn-sm btn-outline-secondary size-tab ${s.id === activeSizeId ? 'active' : ''}" data-id="${s.id}">
+                        ${s.name || sizeLabel(s).replace(' cm', '')}${warn(s)}
                     </button>`).join('');
             }
 
             function selectPhoto(id) {
                 activeId = id;
-                syncControls();
                 renderSizes();
+                syncControls();
                 refreshAll();
             }
 
@@ -1083,7 +1561,9 @@
                 const s = getSettings();
                 const p = activePhoto();
                 const size = activeSize();
-                const cssH = window.innerWidth < 576 ? 300 : 380;
+                const maxH = window.innerWidth < 576 ? 300 : 380;
+                const maxW = Math.max(150, editor.parentElement.clientWidth - 40);
+                const cssH = Math.min(maxH, maxW * size.h / size.w);
                 const cssW = cssH * size.w / size.h;
                 const dpr = window.devicePixelRatio || 1;
 
@@ -1107,9 +1587,9 @@
                     return;
                 }
 
-                drawPhoto(ctx, cssW, cssH, p);
+                drawPhoto(ctx, cssW, cssH, p, size);
 
-                // Garis bantu
+                // Garis bantu tengah
                 ctx.save();
                 ctx.setLineDash([5, 5]);
                 ctx.lineWidth = 1;
@@ -1117,14 +1597,6 @@
                 ctx.beginPath();
                 ctx.moveTo(cssW / 2, 0);
                 ctx.lineTo(cssW / 2, cssH);
-                if (hasCutout(p)) {
-                    const yTop = cssH * s.topPct / 100;
-                    const yNeck = cssH * (s.topPct + s.headPct) / 100;
-                    ctx.moveTo(0, yTop);
-                    ctx.lineTo(cssW, yTop);
-                    ctx.moveTo(0, yNeck);
-                    ctx.lineTo(cssW, yNeck);
-                }
                 ctx.stroke();
                 ctx.restore();
 
@@ -1134,20 +1606,24 @@
                 overlay.textContent = msg;
                 overlay.style.display = msg ? 'block' : 'none';
 
-                checkEdges(cssW / cssH, p);
+                const text = edgeMessage(p, size);
+                el('edge_warning').style.display = text ? 'block' : 'none';
+                el('edge_warning_text').textContent = text;
             }
 
-            function checkEdges(ratio, p) {
-                const k = p.baseK * p.zoom / 100;
+            function edgeMessage(p, size) {
+                const ratio = size.w / size.h;
+                const v = getView(p, size);
+                const k = baseScale(p, size) * v.zoom / 100;
                 const msgs = [];
                 let text = '';
 
                 if (hasCutout(p)) {
                     // Potongan badan di tepi foto asli terlihat di dalam pas foto
                     if (p.edges) {
-                        const left = ratio / 2 + p.pos.ox - p.head.cx * k;
-                        const right = ratio / 2 + p.pos.ox + (p.cutout.naturalWidth - p.head.cx) * k;
-                        const bottom = p.pos.oy + (p.cutout.naturalHeight - p.head.cy) * k;
+                        const left = ratio / 2 + v.ox - (p.w / 2) * k;
+                        const right = ratio / 2 + v.ox + (p.w / 2) * k;
+                        const bottom = v.oy + (p.h / 2) * k;
                         if (p.edges.bottom && bottom < 0.995) msgs.push('bagian bawah badan');
                         if (p.edges.left && left > 0.005) msgs.push('sisi kiri');
                         if (p.edges.right && right < ratio - 0.005) msgs.push('sisi kanan');
@@ -1155,10 +1631,10 @@
                     if (msgs.length) text = `Potongan foto asli terlihat di ${msgs.join(', ')}. Perbesar zoom atau geser foto.`;
                 } else if (p.status !== 'processing' && !(p.status === 'queued' && p.removeBg)) {
                     // Foto asli harus menutupi seluruh bingkai
-                    const left = ratio / 2 + p.pos.ox - (p.w / 2) * k;
-                    const right = ratio / 2 + p.pos.ox + (p.w / 2) * k;
-                    const top = p.pos.oy - (p.h / 2) * k;
-                    const bottom = p.pos.oy + (p.h / 2) * k;
+                    const left = ratio / 2 + v.ox - (p.w / 2) * k;
+                    const right = ratio / 2 + v.ox + (p.w / 2) * k;
+                    const top = v.oy - (p.h / 2) * k;
+                    const bottom = v.oy + (p.h / 2) * k;
                     if (left > 0.005) msgs.push('kiri');
                     if (right < ratio - 0.005) msgs.push('kanan');
                     if (top > 0.005) msgs.push('atas');
@@ -1166,8 +1642,7 @@
                     if (msgs.length) text = `Ada area kosong (putih) di sisi ${msgs.join(', ')}. Perbesar zoom atau geser foto.`;
                 }
 
-                el('edge_warning').style.display = text ? 'block' : 'none';
-                el('edge_warning_text').textContent = text;
+                return text;
             }
 
             /* =============== Susunan di A4 (MaxRects, boleh diputar) =============== */
@@ -1322,7 +1797,7 @@
                 const c = document.createElement('canvas');
                 c.width = Math.max(1, Math.round(size.w * 10 * pxPerMm));
                 c.height = Math.max(1, Math.round(size.h * 10 * pxPerMm));
-                drawPhoto(c.getContext('2d'), c.width, c.height, photo);
+                drawPhoto(c.getContext('2d'), c.width, c.height, photo, size);
                 if (!rotated) return c;
 
                 // Putar 90° searah jarum jam
@@ -1466,6 +1941,7 @@
 
                 const editable = !!p && !busy;
                 el('btn_auto').disabled = !editable;
+                el('btn_all_sizes').disabled = !editable;
                 el('zoom').disabled = !editable;
                 el('rotate').disabled = !editable;
             }
@@ -1473,8 +1949,8 @@
             function updateSliderLabels() {
                 el('zoom_val').textContent = el('zoom').value + '%';
                 el('rotate_val').textContent = el('rotate').value + '°';
-                el('head_pct_val').textContent = el('head_pct').value + '%';
-                el('top_pct_val').textContent = el('top_pct').value + '%';
+                el('refine_val').textContent = el('refine').value + '%';
+                Object.keys(NO_ADJ).forEach(k => el(`adj_${k}_val`).textContent = el('adj_' + k).value);
             }
 
             function updateSwatches() {
@@ -1491,6 +1967,7 @@
                 updateButtons();
                 renderPhotoList();
                 renderEditor();
+                if (activePhoto()) renderTabs();
                 schedulePreviews();
             }
 
@@ -1531,19 +2008,28 @@
                 if (item) selectPhoto(Number(item.dataset.id));
             });
 
-            el('auto_remove').addEventListener('change', saveSettings);
-
             // Hapus background per foto
             el('remove_bg').addEventListener('change', function() {
                 const p = activePhoto();
                 if (!p) return;
                 p.removeBg = this.checked;
-                if (p.removeBg && !p.cutout && p.status !== 'processing') p.status = 'queued';
+                if (p.removeBg && !p.aiAlpha && p.status !== 'processing') p.status = 'queued';
                 if (!p.removeBg && p.status === 'error') p.status = 'ready';
-                autoPosition(p);
+                p.adjCanvas = null;
                 syncControls();
                 refreshAll();
                 if (p.removeBg) runQueue();
+                syncBgModal();
+            });
+
+            // Batal: foto kembali ke asli (proses yang terlanjur jalan diselesaikan di belakang)
+            el('btn_bg_cancel').addEventListener('click', () => {
+                photos.filter(p => p.status === 'processing' || p.status === 'queued').forEach(p => {
+                    p.removeBg = false;
+                });
+                syncBgModal();
+                syncControls();
+                refreshAll();
             });
 
             // Warna
@@ -1570,6 +2056,7 @@
                 p.qty[sizeId] = Math.max(0, Math.min(200, Math.round(qty) || 0));
                 if (p.qty[sizeId] > 0) activeSizeId = sizeId;
                 renderSizes();
+                syncControls();
                 refreshAll();
             }
 
@@ -1628,6 +2115,7 @@
                 const tab = e.target.closest('.size-tab');
                 if (!tab) return;
                 activeSizeId = tab.dataset.id;
+                syncControls();
                 renderTabs();
                 renderEditor();
             });
@@ -1640,47 +2128,312 @@
                 });
             });
 
-            // Slider zoom & putar (foto terpilih)
+            // Slider zoom (per ukuran) & luruskan (per foto)
+            let frame = 0;
+            const redrawSoon = () => {
+                if (frame) return;
+                frame = requestAnimationFrame(() => {
+                    frame = 0;
+                    updateSliderLabels();
+                    renderEditor();
+                    schedulePreviews();
+                });
+            };
+            const afterEdit = () => {
+                renderPhotoList();
+                if (activePhoto()) renderTabs();
+            };
             el('zoom').addEventListener('input', function() {
                 const p = activePhoto();
-                if (p) p.zoom = parseFloat(this.value) || 100;
-                updateSliderLabels();
-                renderEditor();
-                schedulePreviews();
+                if (p) getView(p, activeSize()).zoom = parseFloat(this.value) || 100;
+                redrawSoon();
             });
             el('rotate').addEventListener('input', function() {
                 const p = activePhoto();
-                if (p) p.rotate = parseFloat(this.value) || 0;
-                updateSliderLabels();
-                renderEditor();
-                schedulePreviews();
+                if (p) p.angle = parseFloat(this.value) || 0;
+                redrawSoon();
             });
-            ['zoom', 'rotate'].forEach(id => el(id).addEventListener('change', renderPhotoList));
+            ['zoom', 'rotate'].forEach(id => el(id).addEventListener('change', afterEdit));
 
-            // Patokan posisi otomatis (berlaku untuk foto yang dihapus background-nya)
-            ['head_pct', 'top_pct'].forEach(id => {
-                el(id).addEventListener('input', () => {
-                    saveSettings();
-                    updateSliderLabels();
-                    renderEditor();
-                });
-                el(id).addEventListener('change', () => {
+            // Putar 90° & cermin
+            el('btn_rot_left').addEventListener('click', () => turnPhoto('left'));
+            el('btn_rot_right').addEventListener('click', () => turnPhoto('right'));
+            el('btn_flip').addEventListener('click', () => turnPhoto('flip'));
+
+            // Koreksi foto
+            document.querySelectorAll('.adj').forEach(input => {
+                input.addEventListener('input', () => {
                     const p = activePhoto();
-                    if (p && hasCutout(p)) {
-                        autoPosition(p);
-                        syncControls();
-                    }
-                    refreshAll();
+                    if (!p) return;
+                    p.adj[input.dataset.key] = Number(input.value);
+                    p.adjCanvas = null;
+                    redrawSoon();
                 });
+                input.addEventListener('change', afterEdit);
+            });
+            el('btn_adj_reset').addEventListener('click', () => {
+                const p = activePhoto();
+                if (!p) return;
+                p.adj = { ...NO_ADJ };
+                p.adjCanvas = null;
+                syncControls();
+                refreshAll();
+            });
+            el('btn_adj_all').addEventListener('click', () => {
+                const p = activePhoto();
+                if (!p) return;
+                photos.forEach(x => {
+                    x.adj = { ...p.adj };
+                    x.adjCanvas = null;
+                });
+                refreshAll();
+            });
+
+            // Rapikan tepi otomatis
+            el('refine').addEventListener('input', updateSliderLabels);
+            el('refine').addEventListener('change', function() {
+                const p = activePhoto();
+                if (!p || !p.aiAlpha) return;
+                p.refine = lastRefine = Number(this.value);
+                saveSettings();
+                el('loading-text').textContent = 'Merapikan tepi...';
+                setTimeout(() => {
+                    refineMask(p);
+                    refreshAll();
+                }, 30);
             });
 
             el('btn_auto').addEventListener('click', () => {
                 const p = activePhoto();
                 if (!p) return;
-                autoPosition(p);
+                resetView(p, activeSize());
                 syncControls();
                 refreshAll();
             });
+            el('btn_all_sizes').addEventListener('click', () => {
+                const p = activePhoto();
+                if (!p) return;
+                const v = getView(p, activeSize());
+                sizes.forEach(s => p.views[s.id] = { ...v });
+                refreshAll();
+            });
+
+            // Klik angka pada slider untuk kembali ke nilai awal
+            document.querySelectorAll('[data-reset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = el(btn.dataset.reset);
+                    if (input.disabled) return;
+                    input.value = btn.dataset.default;
+                    input.dispatchEvent(new Event('input'));
+                    input.dispatchEvent(new Event('change'));
+                });
+            });
+
+            /* ---------- Kuas manual ---------- */
+            const brushCanvas = el('brush_canvas');
+            const brushModal = new bootstrap.Modal(el('brush_modal'));
+            const br = { p: null, mode: 'erase', zoom: 1, panX: 0, panY: 0, drag: null, stroke: null, cursor: null };
+
+            function brushTransform() {
+                const rect = brushCanvas.getBoundingClientRect();
+                const fit = Math.min(rect.width / br.p.w, rect.height / br.p.h);
+                const k = fit * br.zoom;
+                return { rect, k, x: (rect.width - br.p.w * k) / 2 + br.panX, y: (rect.height - br.p.h * k) / 2 + br.panY };
+            }
+
+            function drawBrush() {
+                if (!br.p) return;
+                const { rect, k, x, y } = brushTransform();
+                const dpr = window.devicePixelRatio || 1;
+                const W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+                if (brushCanvas.width !== W || brushCanvas.height !== H) {
+                    brushCanvas.width = W;
+                    brushCanvas.height = H;
+                }
+                const ctx = brushCanvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, rect.width, rect.height);
+                if (el('brush_ghost').checked) {
+                    ctx.globalAlpha = 0.3;
+                    ctx.drawImage(br.p.img, x, y, br.p.w * k, br.p.h * k);
+                    ctx.globalAlpha = 1;
+                }
+                ctx.drawImage(br.p.cut, x, y, br.p.w * k, br.p.h * k);
+                if (br.cursor && br.mode !== 'pan') {
+                    ctx.beginPath();
+                    ctx.arc(br.cursor.x, br.cursor.y, Number(el('brush_size').value) / 2, 0, Math.PI * 2);
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = br.mode === 'erase' ? '#d32f2f' : '#2e7d32';
+                    ctx.stroke();
+                }
+            }
+
+            // Satu titik goresan (koordinat piksel foto)
+            function dab(cx, cy, radius) {
+                const p = br.p;
+                const target = br.mode === 'restore' ? 255 : 0;
+                const soft = Number(el('brush_soft').value) / 100;
+                const x0 = Math.max(0, Math.floor(cx - radius)), x1 = Math.min(p.w, Math.ceil(cx + radius) + 1);
+                const y0 = Math.max(0, Math.floor(cy - radius)), y1 = Math.min(p.h, Math.ceil(cy + radius) + 1);
+                if (x1 <= x0 || y1 <= y0) return;
+
+                for (let y = y0; y < y1; y++) {
+                    for (let x = x0; x < x1; x++) {
+                        const d = Math.hypot(x - cx, y - cy) / radius;
+                        if (d > 1) continue;
+                        const n = Math.round(255 * (d <= 1 - soft ? 1 : (1 - d) / soft));
+                        const i = y * p.w + x;
+                        if (p.paintT[i] === target) {
+                            if (n > p.paintW[i]) p.paintW[i] = n;
+                        } else if (n >= p.paintW[i]) {
+                            p.paintT[i] = target;
+                            p.paintW[i] = n;
+                        } else {
+                            p.paintW[i] -= n;
+                        }
+                    }
+                }
+                const b = br.stroke.box;
+                b.x0 = Math.min(b.x0, x0); b.y0 = Math.min(b.y0, y0);
+                b.x1 = Math.max(b.x1, x1); b.y1 = Math.max(b.y1, y1);
+                composeRegion(p, x0, y0, x1 - x0, y1 - y0);
+            }
+
+            function paintLine(from, to) {
+                const { k, x, y } = brushTransform();
+                const radius = Number(el('brush_size').value) / 2 / k;
+                const a = { x: (from.x - x) / k, y: (from.y - y) / k };
+                const b = { x: (to.x - x) / k, y: (to.y - y) / k };
+                const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / Math.max(1, radius / 3)));
+                for (let i = 1; i <= steps; i++) {
+                    dab(a.x + (b.x - a.x) * i / steps, a.y + (b.y - a.y) * i / steps, radius);
+                }
+            }
+
+            function cropPlane(plane, w, box) {
+                const bw = box.x1 - box.x0;
+                const out = new Uint8Array(bw * (box.y1 - box.y0));
+                for (let y = box.y0; y < box.y1; y++) {
+                    out.set(plane.subarray(y * w + box.x0, y * w + box.x1), (y - box.y0) * bw);
+                }
+                return out;
+            }
+
+            const pointOf = (e) => {
+                const r = brushCanvas.getBoundingClientRect();
+                return { x: e.clientX - r.left, y: e.clientY - r.top };
+            };
+
+            brushCanvas.addEventListener('pointerdown', (e) => {
+                if (br.drag || !br.p) return;
+                const pt = pointOf(e);
+                br.drag = pt;
+                brushCanvas.setPointerCapture(e.pointerId);
+                if (br.mode !== 'pan') {
+                    br.stroke = {
+                        t: br.p.paintT.slice(),
+                        w: br.p.paintW.slice(),
+                        box: { x0: br.p.w, y0: br.p.h, x1: 0, y1: 0 }
+                    };
+                    paintLine(pt, pt);
+                }
+                drawBrush();
+            });
+            brushCanvas.addEventListener('pointermove', (e) => {
+                const pt = pointOf(e);
+                br.cursor = pt;
+                if (br.drag) {
+                    if (br.mode === 'pan') {
+                        br.panX += pt.x - br.drag.x;
+                        br.panY += pt.y - br.drag.y;
+                    } else {
+                        paintLine(br.drag, pt);
+                    }
+                    br.drag = pt;
+                }
+                drawBrush();
+            });
+            const endStroke = () => {
+                br.drag = null;
+                const st = br.stroke;
+                br.stroke = null;
+                if (!st || st.box.x1 <= st.box.x0) return;
+                // Simpan hanya area yang berubah agar hemat memori
+                br.p.undo.push({ box: st.box, t: cropPlane(st.t, br.p.w, st.box), w: cropPlane(st.w, br.p.w, st.box) });
+                if (br.p.undo.length > 30) br.p.undo.shift();
+            };
+            brushCanvas.addEventListener('pointerup', endStroke);
+            brushCanvas.addEventListener('pointercancel', endStroke);
+            brushCanvas.addEventListener('pointerleave', () => { br.cursor = null; drawBrush(); });
+
+            el('btn_undo').addEventListener('click', () => {
+                const p = br.p;
+                const u = p && p.undo.pop();
+                if (!u) return;
+                const { x0, y0, x1, y1 } = u.box;
+                const bw = x1 - x0;
+                for (let y = y0; y < y1; y++) {
+                    const from = (y - y0) * bw;
+                    p.paintT.set(u.t.subarray(from, from + bw), y * p.w + x0);
+                    p.paintW.set(u.w.subarray(from, from + bw), y * p.w + x0);
+                }
+                composeRegion(p, x0, y0, bw, y1 - y0);
+                drawBrush();
+            });
+            el('btn_paint_reset').addEventListener('click', () => {
+                const p = br.p;
+                if (!p) return;
+                p.paintT.fill(0);
+                p.paintW.fill(0);
+                p.undo = [];
+                composeRegion(p, 0, 0, p.w, p.h);
+                drawBrush();
+            });
+
+            function setBrushZoom(value) {
+                const next = Math.max(1, Math.min(8, value));
+                br.panX *= next / br.zoom;
+                br.panY *= next / br.zoom;
+                br.zoom = next;
+                if (next === 1) br.panX = br.panY = 0;
+                el('brush_zoom').value = next * 100;
+                drawBrush();
+            }
+            el('brush_zoom').addEventListener('input', function() { setBrushZoom(this.value / 100); });
+            brushCanvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                setBrushZoom(br.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+            }, { passive: false });
+            el('brush_ghost').addEventListener('change', drawBrush);
+            document.querySelectorAll('.brush-mode').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    br.mode = btn.dataset.mode;
+                    brushCanvas.classList.toggle('pan', br.mode === 'pan');
+                    document.querySelectorAll('.brush-mode').forEach(b => b.classList.toggle('active', b === btn));
+                    drawBrush();
+                });
+            });
+
+            el('btn_brush').addEventListener('click', () => {
+                const p = activePhoto();
+                if (!p || !hasCutout(p)) return;
+                if (!p.paintW) {
+                    p.paintT = new Uint8Array(p.w * p.h);
+                    p.paintW = new Uint8Array(p.w * p.h);
+                }
+                br.p = p;
+                br.zoom = 1;
+                br.panX = br.panY = 0;
+                el('brush_zoom').value = 100;
+                brushModal.show();
+            });
+            el('brush_modal').addEventListener('shown.bs.modal', drawBrush);
+            el('brush_modal').addEventListener('hidden.bs.modal', () => {
+                if (br.p) br.p.edges = findEdges(br.p.cut);
+                br.p = null;
+                refreshAll();
+            });
+            window.addEventListener('resize', drawBrush);
 
             // Geser foto di editor
             let drag = null;
@@ -1694,8 +2447,9 @@
                 const p = activePhoto();
                 if (!drag || !p) return;
                 const h = editor.getBoundingClientRect().height;
-                p.pos.ox += (e.clientX - drag.x) / h;
-                p.pos.oy += (e.clientY - drag.y) / h;
+                const v = getView(p, activeSize());
+                v.ox += (e.clientX - drag.x) / h;
+                v.oy += (e.clientY - drag.y) / h;
                 drag = { x: e.clientX, y: e.clientY };
                 renderEditor();
             });
@@ -1703,7 +2457,7 @@
                 if (!drag) return;
                 drag = null;
                 editor.classList.remove('dragging');
-                renderPhotoList();
+                afterEdit();
                 schedulePreviews();
             };
             editor.addEventListener('pointerup', endDrag);
@@ -1716,10 +2470,8 @@
                 e.preventDefault();
                 const z = el('zoom');
                 z.value = Math.max(+z.min, Math.min(+z.max, +z.value + (e.deltaY < 0 ? 5 : -5)));
-                p.zoom = parseFloat(z.value);
-                updateSliderLabels();
-                renderEditor();
-                schedulePreviews();
+                getView(p, activeSize()).zoom = parseFloat(z.value);
+                redrawSoon();
             }, { passive: false });
 
             window.addEventListener('resize', renderEditor);

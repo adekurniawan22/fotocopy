@@ -207,7 +207,12 @@
         /* --- Pratinjau A4 --- */
         .a4-preview-wrap {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+            max-height: 420px;
+            overflow-y: auto;
             padding: 1rem;
             background-color: #f5f8fa;
             border-radius: 0.65rem;
@@ -215,14 +220,13 @@
 
         .a4-preview {
             position: relative;
-            width: 150px;
+            width: 130px;
             background-color: #ffffff;
             box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.12);
-            transition: width 0.2s ease;
         }
 
         .a4-preview.landscape {
-            width: 212px;
+            width: 184px;
         }
 
         .a4-margin-area {
@@ -237,6 +241,12 @@
 
         .a4-preview .a4-placeholder {
             background-color: #e4e6ef;
+        }
+
+        .a4-page-label {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 4px;
         }
 
         #loading-text {
@@ -320,7 +330,7 @@
                             <div class="col-6">
                                 <label class="text-muted fs-7 mb-1">Atas</label>
                                 <div class="input-group input-group-solid">
-                                    <input type="number" id="margin_top" class="form-control form-control-solid"
+                                    <input type="number" id="margin_top" class="form-control form-control-solid" autocomplete="off"
                                         min="0" max="100" step="0.5" value="10">
                                     <span class="input-group-text">mm</span>
                                 </div>
@@ -328,7 +338,7 @@
                             <div class="col-6">
                                 <label class="text-muted fs-7 mb-1">Bawah</label>
                                 <div class="input-group input-group-solid">
-                                    <input type="number" id="margin_bottom" class="form-control form-control-solid"
+                                    <input type="number" id="margin_bottom" class="form-control form-control-solid" autocomplete="off"
                                         min="0" max="100" step="0.5" value="10">
                                     <span class="input-group-text">mm</span>
                                 </div>
@@ -336,7 +346,7 @@
                             <div class="col-6">
                                 <label class="text-muted fs-7 mb-1">Kiri</label>
                                 <div class="input-group input-group-solid">
-                                    <input type="number" id="margin_left" class="form-control form-control-solid"
+                                    <input type="number" id="margin_left" class="form-control form-control-solid" autocomplete="off"
                                         min="0" max="100" step="0.5" value="10">
                                     <span class="input-group-text">mm</span>
                                 </div>
@@ -344,12 +354,24 @@
                             <div class="col-6">
                                 <label class="text-muted fs-7 mb-1">Kanan</label>
                                 <div class="input-group input-group-solid">
-                                    <input type="number" id="margin_right" class="form-control form-control-solid"
+                                    <input type="number" id="margin_right" class="form-control form-control-solid" autocomplete="off"
                                         min="0" max="100" step="0.5" value="10">
                                     <span class="input-group-text">mm</span>
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="section-label">Foto per Lembar</div>
+                        <select id="per_page" class="form-select form-select-solid" autocomplete="off">
+                            <option value="1" selected>1 foto</option>
+                            <option value="2">2 foto</option>
+                            <option value="4">4 foto</option>
+                            <option value="6">6 foto</option>
+                            <option value="8">8 foto</option>
+                            <option value="9">9 foto</option>
+                        </select>
                     </div>
 
                     <div class="mb-4">
@@ -362,14 +384,10 @@
                     </div>
 
                     <div>
-                        <div class="section-label">Pratinjau Halaman Pertama</div>
-                        <div class="a4-preview-wrap">
-                            <div class="a4-preview" id="a4_preview">
-                                <div class="a4-margin-area" id="a4_margin"></div>
-                                <div class="a4-placeholder" id="a4_placeholder"></div>
-                                <img id="a4_img" alt="" style="display:none">
-                            </div>
+                        <div class="section-label">
+                            Pratinjau <span class="text-muted fw-normal" id="page_count"></span>
                         </div>
+                        <div class="a4-preview-wrap" id="a4_pages"></div>
                         <div class="text-muted fs-7 mt-2 text-center">Garis putus-putus = batas margin</div>
                     </div>
                 </div>
@@ -412,8 +430,14 @@
 
                     <div class="d-flex justify-content-end align-items-center border-top pt-4 mt-4">
                         <span id="loading-text" class="text-muted me-3"></span>
+                        <button type="button" class="btn btn-outline-primary me-2" id="btn_print" disabled>
+                            <span class="indicator-label"><i class="fas fa-print me-1"></i> Cetak</span>
+                            <span class="indicator-progress" style="display:none">
+                                Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                            </span>
+                        </button>
                         <button type="button" class="btn btn-primary" id="btn_generate" disabled>
-                            <span class="indicator-label"><i class="fas fa-file-pdf me-1"></i> Buat PDF</span>
+                            <span class="indicator-label"><i class="fas fa-file-pdf me-1"></i> Unduh PDF</span>
                             <span class="indicator-progress" style="display:none">
                                 Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
                             </span>
@@ -511,6 +535,10 @@
             const TARGET_DPI = 300; // resolusi gambar di dalam PDF
             const MIN_DPI = 150; // di bawah ini diberi peringatan
             const IMAGE_EXT = /\.(jpe?g|png|webp|gif|bmp)$/i;
+            const GAP = 3; // jarak antar foto (mm) bila lebih dari 1 foto per lembar
+            const GRIDS = { // [kolom, baris] pada kertas portrait; landscape dibalik
+                1: [1, 1], 2: [1, 2], 4: [2, 2], 6: [2, 3], 8: [2, 4], 9: [3, 3]
+            };
 
             const el = (id) => document.getElementById(id);
             const grid = el('photo_grid');
@@ -529,53 +557,79 @@
                     left: num('margin_left'),
                     right: num('margin_right'),
                     orientation: el('orientation').value,
+                    perPage: Number(el('per_page').value) || 1,
                     filename: el('file_name').value.trim() || 'merge-image'
                 };
             }
 
+            // Margin sengaja tidak disimpan: setiap halaman dimuat ulang kembali ke 10 mm
             function saveSettings() {
-                const s = getSettings();
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                        top: s.top,
-                        bottom: s.bottom,
-                        left: s.left,
-                        right: s.right,
-                        orientation: s.orientation
+                        orientation: el('orientation').value
                     }));
                 } catch (e) {}
             }
 
             function loadSettings() {
+                ['margin_top', 'margin_bottom', 'margin_left', 'margin_right'].forEach(id => el(id).value = 10);
+                el('per_page').value = '1';
                 try {
                     const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                    if (!s) return;
-                    el('margin_top').value = s.top;
-                    el('margin_bottom').value = s.bottom;
-                    el('margin_left').value = s.left;
-                    el('margin_right').value = s.right;
-                    el('orientation').value = s.orientation || 'auto';
+                    if (s) el('orientation').value = s.orientation || 'auto';
                 } catch (e) {}
             }
 
-            /* ---------- Hitung posisi foto di A4 (satuan mm) ---------- */
-            function pageLayout(w, h, s) {
-                const landscape = s.orientation === 'auto' ? w > h : s.orientation === 'landscape';
+            /* ---------- Hitung tata letak di A4 (satuan mm) ---------- */
+            // Ukuran kertas dan kotak untuk tiap foto
+            function sheetGrid(landscape, s) {
                 const pw = landscape ? 297 : 210;
                 const ph = landscape ? 210 : 297;
-                const aw = pw - s.left - s.right;
-                const ah = ph - s.top - s.bottom;
-                if (aw <= 0 || ah <= 0) return null;
+                let [cols, rows] = GRIDS[s.perPage];
+                if (landscape) [cols, rows] = [rows, cols];
+                const cw = (pw - s.left - s.right - GAP * (cols - 1)) / cols;
+                const ch = (ph - s.top - s.bottom - GAP * (rows - 1)) / rows;
+                return cw > 0 && ch > 0 ? { landscape, pw, ph, cols, rows, cw, ch } : null;
+            }
 
-                const scale = Math.min(aw / w, ah / h); // fit, proporsi tetap
-                const dw = w * scale;
-                const dh = h * scale;
-                return {
-                    landscape, pw, ph, dw, dh,
-                    x: s.left + (aw - dw) / 2,
-                    y: s.top + (ah - dh) / 2,
-                    dpi: w / (dw / 25.4)
-                };
+            // Letakkan foto di tiap kotak (utuh, proporsi tetap, di tengah)
+            function fillSheet(grid, items, s) {
+                const slots = items.map((p, i) => {
+                    const scale = Math.min(grid.cw / p.w, grid.ch / p.h);
+                    const dw = p.w * scale;
+                    const dh = p.h * scale;
+                    return {
+                        photo: p, dw, dh,
+                        x: s.left + (i % grid.cols) * (grid.cw + GAP) + (grid.cw - dw) / 2,
+                        y: s.top + Math.floor(i / grid.cols) * (grid.ch + GAP) + (grid.ch - dh) / 2,
+                        dpi: p.w / (dw / 25.4)
+                    };
+                });
+                return { ...grid, slots };
+            }
+
+            function buildSheet(items, s) {
+                let options;
+                if (s.orientation !== 'auto') options = [s.orientation === 'landscape'];
+                else if (s.perPage === 1) options = [items[0].w > items[0].h];
+                else options = [false, true];
+
+                // Mode otomatis: pilih orientasi yang membuat foto paling besar
+                const area = (sheet) => sheet.slots.reduce((t, x) => t + x.dw * x.dh, 0);
+                return options
+                    .map(o => sheetGrid(o, s))
+                    .filter(Boolean)
+                    .map(g => fillSheet(g, items, s))
+                    .sort((a, b) => area(b) - area(a))[0] || null;
+            }
+
+            // Satu elemen per lembar; null bila margin terlalu besar
+            function buildSheets(s) {
+                const sheets = [];
+                for (let i = 0; i < photos.length; i += s.perPage) {
+                    sheets.push(buildSheet(photos.slice(i, i + s.perPage), s));
+                }
+                return sheets;
             }
 
             function loadImage(src) {
@@ -657,9 +711,11 @@
             function render() {
                 const s = getSettings();
                 let lowRes = false;
+                const sheets = buildSheets(s);
+                const slots = new Map(sheets.filter(Boolean).flatMap(x => x.slots).map(x => [x.photo.id, x]));
 
                 grid.innerHTML = photos.map((p, i) => {
-                    const lay = pageLayout(p.w, p.h, s);
+                    const lay = slots.get(p.id);
                     const low = lay && lay.dpi < MIN_DPI;
                     if (low) lowRes = true;
                     return `
@@ -680,47 +736,48 @@
                 el('empty_state').style.display = photos.length ? 'none' : 'block';
                 el('low_res_note').style.display = lowRes ? 'block' : 'none';
                 el('btn_generate').disabled = busy || !photos.length;
+                el('btn_print').disabled = busy || !photos.length;
                 el('btn_clear').disabled = busy || !photos.length;
-                renderPreview(s);
+                renderPreview(s, sheets);
             }
 
-            function renderPreview(s) {
-                const first = photos[0];
-                const w = first ? first.w : 3;
-                const h = first ? first.h : 4;
-                const lay = pageLayout(w, h, s);
-                const box = el('a4_preview');
-                const landscape = s.orientation === 'auto' ? w > h : s.orientation === 'landscape';
-                const pw = landscape ? 297 : 210;
-                const ph = landscape ? 210 : 297;
-
-                box.classList.toggle('landscape', landscape);
-                box.style.aspectRatio = `${pw} / ${ph}`;
-
+            function renderPreview(s, sheets) {
                 const pct = (v, total) => (v / total * 100) + '%';
-                const m = el('a4_margin');
-                m.style.left = pct(s.left, pw);
-                m.style.right = pct(s.right, pw);
-                m.style.top = pct(s.top, ph);
-                m.style.bottom = pct(s.bottom, ph);
-                m.style.display = lay ? 'block' : 'none';
+                const box = (x, y, w, h, sh) =>
+                    `left:${pct(x, sh.pw)};top:${pct(y, sh.ph)};width:${pct(w, sh.pw)};height:${pct(h, sh.ph)}`;
 
-                const target = first ? el('a4_img') : el('a4_placeholder');
-                el('a4_img').style.display = first && lay ? 'block' : 'none';
-                el('a4_placeholder').style.display = !first && lay ? 'block' : 'none';
-                if (first) el('a4_img').src = first.url;
-
-                if (lay) {
-                    target.style.left = pct(lay.x, pw);
-                    target.style.top = pct(lay.y, ph);
-                    target.style.width = pct(lay.dw, pw);
-                    target.style.height = pct(lay.dh, ph);
+                // Belum ada foto: tampilkan satu lembar contoh
+                let list = sheets;
+                if (!photos.length) {
+                    const sample = sheetGrid(s.orientation === 'landscape', s);
+                    list = [sample && fillSheet(sample, Array(s.perPage).fill({ w: 3, h: 4 }), s)];
                 }
+
+                el('page_count').textContent = photos.length ? `(${sheets.length} lembar)` : '';
+
+                if (list.some(sh => !sh)) {
+                    el('a4_pages').innerHTML = '<div class="text-danger small">Margin terlalu besar.</div>';
+                    return;
+                }
+
+                const wrap = el('a4_pages');
+                const scroll = wrap.scrollTop;
+                wrap.innerHTML = list.map((sh, i) => `
+                    <div>
+                        <div class="a4-preview ${sh.landscape ? 'landscape' : ''}" style="aspect-ratio:${sh.pw} / ${sh.ph}">
+                            <div class="a4-margin-area" style="${box(s.left, s.top, sh.pw - s.left - s.right, sh.ph - s.top - s.bottom, sh)}"></div>
+                            ${sh.slots.map(x => x.photo.url
+                                ? `<img src="${x.photo.url}" alt="" style="${box(x.x, x.y, x.dw, x.dh, sh)}">`
+                                : `<div class="a4-placeholder" style="${box(x.x, x.y, x.dw, x.dh, sh)}"></div>`).join('')}
+                        </div>
+                        <div class="a4-page-label text-muted">${photos.length ? 'Halaman ' + (i + 1) : 'Contoh'}</div>
+                    </div>`).join('');
+                wrap.scrollTop = scroll;
             }
 
-            function setLoading(on, text = '') {
+            function setLoading(on, btnId, text = '') {
                 busy = on;
-                const btn = el('btn_generate');
+                const btn = el(btnId);
                 btn.querySelector('.indicator-label').style.display = on ? 'none' : 'inline';
                 btn.querySelector('.indicator-progress').style.display = on ? 'inline' : 'none';
                 el('loading-text').textContent = text;
@@ -728,32 +785,30 @@
             }
 
             /* ---------- Buat PDF ---------- */
-            async function generatePdf() {
-                if (!photos.length || busy) return;
-                const s = getSettings();
+            async function buildPdf(sheets) {
+                const { jsPDF } = window.jspdf;
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const total = sheets.reduce((t, sh) => t + sh.slots.length, 0);
+                let doc = null;
+                let done = 0;
 
-                if (photos.some(p => !pageLayout(p.w, p.h, s))) {
-                    Swal.fire('Margin terlalu besar', 'Tidak ada ruang tersisa untuk foto di kertas A4.', 'error');
-                    return;
-                }
+                for (const sh of sheets) {
+                    const orient = sh.landscape ? 'landscape' : 'portrait';
+                    if (!doc) {
+                        doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4', compress: true });
+                    } else {
+                        doc.addPage('a4', orient);
+                    }
 
-                setLoading(true);
-                try {
-                    const { jsPDF } = window.jspdf;
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    let doc = null;
-
-                    for (let i = 0; i < photos.length; i++) {
-                        el('loading-text').textContent = `Memproses foto ${i + 1} dari ${photos.length}...`;
+                    for (const slot of sh.slots) {
+                        el('loading-text').textContent = `Memproses foto ${++done} dari ${total}...`;
                         await new Promise(r => setTimeout(r, 0)); // beri jeda agar tampilan ter-update
 
                         // Gambar digambar ulang lewat canvas supaya rotasi foto HP ikut benar
-                        const img = await loadImage(photos[i].url);
-                        const lay = pageLayout(img.naturalWidth, img.naturalHeight, s);
-
-                        let cw = Math.round(lay.dw / 25.4 * TARGET_DPI);
-                        let ch = Math.round(lay.dh / 25.4 * TARGET_DPI);
+                        const img = await loadImage(slot.photo.url);
+                        let cw = Math.round(slot.dw / 25.4 * TARGET_DPI);
+                        let ch = Math.round(slot.dh / 25.4 * TARGET_DPI);
                         if (cw > img.naturalWidth) { // jangan diperbesar melebihi aslinya
                             cw = img.naturalWidth;
                             ch = img.naturalHeight;
@@ -765,24 +820,65 @@
                         ctx.fillRect(0, 0, cw, ch);
                         ctx.imageSmoothingQuality = 'high';
                         ctx.drawImage(img, 0, 0, cw, ch);
-                        const data = canvas.toDataURL('image/jpeg', 0.92);
-
-                        const orient = lay.landscape ? 'landscape' : 'portrait';
-                        if (!doc) {
-                            doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4', compress: true });
-                        } else {
-                            doc.addPage('a4', orient);
-                        }
-                        doc.addImage(data, 'JPEG', lay.x, lay.y, lay.dw, lay.dh);
+                        doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', slot.x, slot.y, slot.dw, slot.dh);
                     }
+                }
+                return doc;
+            }
 
-                    const safeName = s.filename.replace(/[\\/:*?"<>|]+/g, '-');
-                    doc.save(safeName + '.pdf');
-                    Swal.fire('Berhasil', `PDF berisi ${photos.length} halaman sudah diunduh.`, 'success');
+            let printFrame = null;
+            let printUrl = null;
+
+            function printPdf(doc) {
+                if (printFrame) printFrame.remove();
+                if (printUrl) URL.revokeObjectURL(printUrl);
+
+                printUrl = URL.createObjectURL(doc.output('blob'));
+                printFrame = document.createElement('iframe');
+                printFrame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+                printFrame.onload = () => {
+                    try {
+                        printFrame.contentWindow.focus();
+                        printFrame.contentWindow.print();
+                    } catch (e) {
+                        window.open(printUrl, '_blank');
+                    }
+                };
+                printFrame.src = printUrl;
+                document.body.appendChild(printFrame);
+            }
+
+            async function processPdf(action) {
+                if (!photos.length || busy) return;
+                const s = getSettings();
+                const sheets = buildSheets(s);
+
+                if (sheets.some(sh => !sh)) {
+                    Swal.fire('Margin terlalu besar', 'Tidak ada ruang tersisa untuk foto di kertas A4.', 'error');
+                    return;
+                }
+
+                const btnId = action === 'print' ? 'btn_print' : 'btn_generate';
+                const fileName = s.filename.replace(/[\\/:*?"<>|]+/g, '-') + '.pdf';
+
+                setLoading(true, btnId);
+                try {
+                    const doc = await buildPdf(sheets);
+
+                    if (action !== 'print') {
+                        doc.save(fileName);
+                        Swal.fire('Berhasil', `PDF berisi ${sheets.length} halaman sudah diunduh.`, 'success');
+                    } else if (/Android|iPhone|iPad/i.test(navigator.userAgent) || navigator.pdfViewerEnabled === false) {
+                        // Browser HP umumnya tidak bisa mencetak PDF langsung dari halaman
+                        doc.save(fileName);
+                        Swal.fire('PDF diunduh', 'Perangkat ini tidak mendukung cetak langsung. Buka file PDF lalu pilih Cetak.', 'info');
+                    } else {
+                        printPdf(doc);
+                    }
                 } catch (err) {
                     Swal.fire('Gagal', err.message || 'Terjadi kesalahan saat membuat PDF.', 'error');
                 } finally {
-                    setLoading(false);
+                    setLoading(false, btnId);
                 }
             }
 
@@ -804,8 +900,10 @@
             function ratioValue(key) {
                 const s = getSettings();
                 if (key === 'free') return NaN;
-                if (key === 'paper-p') return (210 - s.left - s.right) / (297 - s.top - s.bottom);
-                if (key === 'paper-l') return (297 - s.left - s.right) / (210 - s.top - s.bottom);
+                if (key === 'paper-p' || key === 'paper-l') {
+                    const g = sheetGrid(key === 'paper-l', s);
+                    return g ? g.cw / g.ch : 0;
+                }
                 return parseFloat(key);
             }
 
@@ -1025,14 +1123,15 @@
             });
 
             // Pengaturan berubah -> simpan & perbarui pratinjau
-            ['margin_top', 'margin_bottom', 'margin_left', 'margin_right', 'orientation'].forEach(id => {
+            ['margin_top', 'margin_bottom', 'margin_left', 'margin_right', 'orientation', 'per_page'].forEach(id => {
                 el(id).addEventListener('input', () => {
                     saveSettings();
                     render();
                 });
             });
 
-            el('btn_generate').addEventListener('click', generatePdf);
+            el('btn_generate').addEventListener('click', () => processPdf('download'));
+            el('btn_print').addEventListener('click', () => processPdf('print'));
 
             loadSettings();
             render();
