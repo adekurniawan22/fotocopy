@@ -1137,6 +1137,71 @@
             render();
         })();
     </script>
+
+    {{-- ===== Modal akses ditahan (ubah false/true di baris di bawah untuk mati/hidupkan) ===== --}}
+    @php
+        $aksesDitahan = request()->cookie('perangkat_ditahan') === '1'; // <-- ganti ke false untuk menonaktifkan modal ini
+    @endphp
+    @if ($aksesDitahan)
+        <div class="modal fade" id="akses_modal" tabindex="-1" aria-labelledby="akses_title"
+            data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered" style="max-width: 420px">
+                <div class="modal-content border-0 rounded-4" style="box-shadow: 0 1rem 3rem rgba(24,28,50,0.2)">
+                    <div class="modal-body p-4 p-sm-5 text-center">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+                            style="width:64px;height:64px;background-color:#eef6ff">
+                            <i class="fas fa-wallet fs-3 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" id="akses_title">Pembayaran diperlukan</h5>
+                        <p class="text-muted mb-4" style="font-size:0.9rem">
+                            Akses ke fitur ini ditahan sementara. Selesaikan pembayaran untuk melanjutkan.
+                        </p>
+
+                        <div class="text-start p-3 rounded-3 mb-3" style="background-color:#f5f8fa">
+                            <div class="text-muted fs-7 mb-1">Transfer ke GoPay / ShopeePay</div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fw-bold fs-5" id="akses_nomor">0831-7102-7946</span>
+                                <button type="button" class="btn btn-sm btn-light" id="akses_copy" title="Salin nomor">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/6283171027946?text={{ urlencode('Halo, saya sudah melakukan pembayaran untuk akses aplikasi ini.') }}"
+                            target="_blank" rel="noopener" class="btn btn-success w-100 fw-bold">
+                            <i class="fab fa-whatsapp me-1"></i> Konfirmasi lewat WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function() {
+                const box = document.getElementById('akses_modal');
+                if (!box) return;
+                new bootstrap.Modal(box).show();
+
+                const copyBtn = document.getElementById('akses_copy');
+                copyBtn.addEventListener('click', async () => {
+                    const nomor = document.getElementById('akses_nomor').textContent.replace(/-/g, '');
+                    try {
+                        await navigator.clipboard.writeText(nomor);
+                    } catch (e) {
+                        const ta = document.createElement('textarea');
+                        ta.value = nomor;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                    }
+                    const icon = copyBtn.querySelector('i');
+                    icon.className = 'fas fa-check text-success';
+                    setTimeout(() => icon.className = 'fas fa-copy', 1500);
+                });
+            })();
+        </script>
+    @endif
 </body>
 
 </html>
